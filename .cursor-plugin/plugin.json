@@ -1,7 +1,7 @@
 {
   "name": "goal-orchestrator",
   "displayName": "Goal Orchestrator",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "description": "Claude/Codex-style /goal for Cursor: multi-round orchestration with planner, implementer, skeptical verifier, and reviewer subagents toward one verifiable stopping condition.",
   "author": {
     "name": "Serafin Sanchez"
