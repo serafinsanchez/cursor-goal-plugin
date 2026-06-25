@@ -1,0 +1,32 @@
+{
+  "name": "goal-orchestrator",
+  "displayName": "Goal Orchestrator",
+  "version": "1.0.0",
+  "description": "Claude/Codex-style /goal for Cursor: multi-round orchestration with planner, implementer, skeptical verifier, and reviewer subagents toward one verifiable stopping condition.",
+  "author": {
+    "name": "Serafin Sanchez"
+  },
+  "homepage": "https://github.com/serafinsanchez/cursor-goal-plugin",
+  "repository": "https://github.com/serafinsanchez/cursor-goal-plugin",
+  "license": "MIT",
+  "keywords": [
+    "goal",
+    "orchestration",
+    "subagents",
+    "autonomous",
+    "verifier",
+    "planner",
+    "multi-agent",
+    "long-running"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "agent-workflows",
+    "quality",
+    "verification",
+    "automation"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "commands": "./commands/"
+}
