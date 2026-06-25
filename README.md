@@ -12,15 +12,25 @@ Only the **verifier** can say the stopping condition is met. The **reviewer** is
 
 ## Installation
 
-From Cursor:
+From Cursor Agent chat (GitHub URL — works before Marketplace listing):
 
 ```text
-/add-plugin serafinsanchez/cursor-goal-plugin
+/add-plugin https://github.com/serafinsanchez/cursor-goal-plugin
 ```
 
-Or browse [Cursor Marketplace](https://cursor.com/marketplace) after this plugin is listed.
+Or from a terminal:
 
-Manual install: clone this repo and install the plugin from the repository URL in **Customize → Plugins**.
+```bash
+npx add-plugin https://github.com/serafinsanchez/cursor-goal-plugin -s user -y --target cursor
+```
+
+Restart the agent session after install. Then use `/goal` in any project.
+
+After Marketplace approval, install may also work as:
+
+```text
+/add-plugin goal-orchestrator
+```
 
 ## Quick start
 
