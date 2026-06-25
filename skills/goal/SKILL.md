@@ -62,6 +62,26 @@ Infer `verificationCommands` from the stopping condition (test suites, linters, 
 
 Respect user rules: do not commit unless explicitly requested; honor project conventions.
 
+Also create `.cursor/goals/audit.jsonl` if missing. After each round, append one JSON line:
+
+```json
+{"round":1,"at":"ISO-8601","checkpoint":"…","verifierGoalMet":false,"evidence":["cmd → exit 0"],"remaining":"…"}
+```
+
+This is the **audit surface** — durable evidence the community asked for alongside `active.json`.
+
+## Do not stop early
+
+Cursor staff note that a plain skill cannot enforce continuation. This plugin adds a **`stop` hook** that re-injects a follow-up when:
+
+- `.cursor/goals/active.json` exists with `"status": "active"`
+- The stopping condition is not yet marked `"complete"`
+- `loop_count` is below `maxRounds`
+
+If the agent tries to end the turn while a goal is active, the hook tells it to continue the orchestrator loop. This is the pragmatic auto-resume pattern — not identical to native Claude/Codex goal lifecycle, but closer than prompt-only skills.
+
+If the hook does not fire (disabled hooks, loop limit reached), **you** must still continue rounds manually until verifier passes or you escalate.
+
 ## Orchestrator loop
 
 You are the **orchestrator**. Do not implement directly unless a subagent is blocked and a minimal unblock is required. Delegate via the Task tool to the bundled subagents: `goal-planner`, `goal-implementer`, `goal-verifier`, `goal-reviewer`.
@@ -75,6 +95,7 @@ while status == "active" and round < maxRounds:
   result    = goal-implementer(plan.currentCheckpoint, constraints)
   verdict   = goal-verifier(stoppingCondition, verificationCommands, result)
   update active.json (checkpoints, lastVerifierVerdict, updatedAt)
+  append audit.jsonl entry for this round
   if verdict.met:
     review = goal-reviewer(objective, stoppingCondition, all changes)
     if review.approved:
@@ -174,6 +195,20 @@ When the goal is met:
 - Do not skip verifier because "it looks fine."
 - Do not expand scope mid-goal without user approval.
 - Do not burn maxRounds on repeated identical failures — escalate instead.
+
+## Honest limits (vs native Goal Mode)
+
+This plugin is a **community plugin**, not Cursor first-class Goal Mode. It provides:
+
+| Native Goal Mode ask | This plugin |
+|----------------------|-------------|
+| Durable goal object | `active.json` + `audit.jsonl` |
+| Separate stop decision | `goal-verifier` subagent |
+| Agent must not stop early | `stop` hook auto-resume (up to `maxRounds`) |
+| Hours/days unattended | Use `/goal cloud` + Cloud Agents; local sessions depend on Cursor staying open |
+| Built-in `/goal pause\|resume\|clear` | Skill subcommands + JSON state |
+
+For multi-hour unmanned runs, prefer **Cloud Agents** with `/in-cloud` after setting the goal contract.
 
 ## Examples
 

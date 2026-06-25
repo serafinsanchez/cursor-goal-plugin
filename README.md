@@ -10,6 +10,24 @@ Agents often stop too early — mixing what they finished with what still needs 
 
 Only the **verifier** can say the stopping condition is met. The **reviewer** is the final quality gate.
 
+## Context: Cursor forum Goal Mode thread
+
+Cursor staff ([Dean Rie, May 30](https://forum.cursor.com/t/add-autonomous-goal-mode-similar-to-claude-codes-goal/)) note there is **no ETA** for first-class Goal Mode with durable lifecycle state, audit surface, and an explicit stopping contract. Today they point to Skills, Plan Mode, Cloud Agents, and Automations — but those are not a 1-to-1 match.
+
+Community feedback ([daisy](https://forum.cursor.com/t/add-autonomous-goal-mode-similar-to-claude-codes-goal/)) highlights the real gap: **preventing the agent from stopping early** and **auto-resuming** — not just a better prompt.
+
+**Goal Orchestrator** is a community plugin that closes part of that gap:
+
+| Ask | Plugin answer |
+|-----|----------------|
+| Durable goal object | `.cursor/goals/active.json` |
+| Audit trail | `.cursor/goals/audit.jsonl` (per-round evidence) |
+| Separate “done” decision | `goal-verifier` subagent |
+| Don't stop early | `stop` hook re-injects continuation while goal is active |
+| Long unmanned runs | `/goal cloud` + Cloud Agents |
+
+It is **not** native Goal Mode. For hours/days unattended, use Cloud Agents. For local work with auto-run + hooks, it is the closest community-built match today.
+
 ## Installation
 
 From Cursor Agent chat (GitHub URL — works before Marketplace listing):
@@ -64,6 +82,14 @@ Then use `/in-cloud` from the Agents Window.
 | Skill | Description |
 |-------|-------------|
 | `goal` | Orchestrator workflow for `/goal` with persisted state in `.cursor/goals/active.json` |
+
+### Hooks
+
+| Hook | Description |
+|------|-------------|
+| `stop` | Auto-resumes the orchestrator when an active goal is incomplete (up to `maxRounds`) |
+
+Goal state is written under `.cursor/goals/` in each project.
 
 ### Subagents
 
